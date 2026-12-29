@@ -1,0 +1,11 @@
+{
+  "_id": "P201",
+  "name": "A5 dotted notebook",
+  "category": "Stationery",
+  "price": 1800,
+  "stock": 36,
+  "seller": {
+    "id": "S101",
+    "name": "Arqa Stationery"
+  }
+}
