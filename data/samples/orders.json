@@ -1,0 +1,16 @@
+{
+  "_id": "O401",
+  "customerId": "C301",
+  "placedAt": { "$date": "2026-10-14T09:15:00Z" },
+  "status": "delivered",
+  "items": [
+    {
+      "productId": "P201",
+      "sellerId": "S101",
+      "name": "A5 dotted notebook",
+      "unitPrice": 1600,
+      "quantity": 2
+    }
+  ],
+  "total": 3200
+}
