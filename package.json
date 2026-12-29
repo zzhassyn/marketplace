@@ -1,0 +1,12 @@
+{
+  "name": "marketplace-midterm",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "generate": "node data/generate.js",
+    "demo": "node app/marketplace.js"
+  },
+  "dependencies": {
+    "mongodb": "6.21.0"
+  }
+}
