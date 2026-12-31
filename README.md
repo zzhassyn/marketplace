@@ -14,7 +14,7 @@ A buyer can pay for items from several shops in one order. The cart points to cu
 
 ## Midterm
 
-The Midterm uses a separate database called `marketplace_midterm`. It keeps the five collections from Assignment 3 and adds validators, generated records and a Node.js driver demo. [Report](docs/midterm/Midterm_Zhalynuly_Temirlan_SE-2527.pdf) · [Defense slides](docs/midterm/Midterm_Defense_SE-2527.pptx) · [Final collection diagram](docs/midterm/CRD.png)
+The Midterm uses a separate database called `marketplace_midterm`. It keeps the five collections from Assignment 3 and adds validators, generated records and a Node.js driver demo. [Report](docs/midterm/Midterm_Zhalynuly_Bakhtiyar_Temur_SE-2527.pdf) · [Defense slides](docs/midterm/Midterm_Defense_SE-2527.pptx) · [Final collection diagram](docs/midterm/CRD.png)
 
 ### Tools
 
@@ -32,7 +32,7 @@ mongod --dbpath .midterm-db --port 27028 --bind_ip 127.0.0.1 --replSet marketpla
 In the second terminal, initialize the replica set once, then check for a primary. The example URI refers to the local server above. For your own connection, set `MONGODB_URI` in your shell. The application reads that variable.
 
 ```powershell
-mongosh 'mongodb://127.0.0.1:27028/?directConnection=true' --quiet --eval 'rs.initiate({_id:"marketplace-rs",members:[{_id:0,host:"127.0.0.1:27028"}]})'
+mongosh "mongodb://127.0.0.1:27028/?directConnection=true" --quiet --eval "rs.initiate({_id:'marketplace-rs',members:[{_id:0,host:'127.0.0.1:27028'}]})"
 $env:MONGODB_URI = 'mongodb://127.0.0.1:27028/?replicaSet=marketplace-rs'
 mongosh $env:MONGODB_URI --quiet --eval 'print(db.hello().isWritablePrimary)'
 npm.cmd ci
@@ -75,7 +75,7 @@ The driver reads a product (Q01) and sets buyer C001’s notebook quantity to fo
 To replay the seed and write queries, first reset the dedicated local demo database. This command deletes everything in `marketplace_midterm` on the local replica set above. Run it only for the disposable Midterm copy, then repeat steps 2 and 3.
 
 ```powershell
-mongosh 'mongodb://127.0.0.1:27028/?replicaSet=marketplace-rs' --quiet --eval 'db.getSiblingDB("marketplace_midterm").dropDatabase()'
+mongosh "mongodb://127.0.0.1:27028/?replicaSet=marketplace-rs" --quiet --eval "db.getSiblingDB('marketplace_midterm').dropDatabase()"
 ```
 
 For the live defense, show Q01 and Q05 on freshly seeded data. Q01 returns the notebook with the shop name in one read. Q05 changes the notebook quantity to three without changing the second cart line.
